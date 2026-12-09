@@ -94,21 +94,6 @@ var lyr_SubstationAreaOptions_1 = new ol.layer.Vector({
                 title: '<img src="styles/legend/SubstationAreaOptions_1.png" /> Substation area options'
             });
 
-var format_CompoundLaydownOptions_2 = new ol.format.GeoJSON();
-var features_CompoundLaydownOptions_2 = format_CompoundLaydownOptions_2.readFeatures(json_CompoundLaydownOptions_2, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
-var jsonSource_CompoundLaydownOptions_2 = new ol.source.Vector({
-    attributions: ' ',
-});
-jsonSource_CompoundLaydownOptions_2.addFeatures(features_CompoundLaydownOptions_2);
-var lyr_CompoundLaydownOptions_2 = new ol.layer.Vector({
-                declutter: false,
-                source:jsonSource_CompoundLaydownOptions_2, 
-                style: style_CompoundLaydownOptions_2,
-                popuplayertitle: 'Compound / laydown area options',
-                interactive: true,
-                title: '<img src="styles/legend/CompoundLaydownOptions_2.png" /> Compound / laydown area options'
-            });
 
 var format_PotentialQuarryArea_3 = new ol.format.GeoJSON();
 var features_PotentialQuarryArea_3 = format_PotentialQuarryArea_3.readFeatures(json_PotentialQuarryArea_3, 
@@ -126,8 +111,8 @@ var lyr_PotentialQuarryArea_3 = new ol.layer.Vector({
                 title: '<img src="styles/legend/PotentialQuarryArea_3.png" /> Potential quarry area'
             });
 
-lyr_EsriImagery_0.setVisible(true);lyr_ProjectBoundaryv18_7.setVisible(true);lyr_Accesstracksv384_5.setVisible(true);lyr_PotentialQuarryArea_3.setVisible(true);lyr_CompoundLaydownOptions_2.setVisible(true);lyr_SubstationAreaOptions_1.setVisible(true);lyr_ScopingTurbinelayoutv38_6.setVisible(true);lyr_SiteAccessPoint_8.setVisible(true);
-var layersList = [lyr_EsriImagery_0,lyr_ProjectBoundaryv18_7,lyr_Accesstracksv384_5,lyr_PotentialQuarryArea_3,lyr_CompoundLaydownOptions_2,lyr_SubstationAreaOptions_1,lyr_ScopingTurbinelayoutv38_6,lyr_SiteAccessPoint_8];
+lyr_EsriImagery_0.setVisible(true);lyr_ProjectBoundaryv18_7.setVisible(true);lyr_Accesstracksv384_5.setVisible(true);lyr_PotentialQuarryArea_3.setVisible(true);lyr_SubstationAreaOptions_1.setVisible(true);lyr_ScopingTurbinelayoutv38_6.setVisible(true);lyr_SiteAccessPoint_8.setVisible(true);
+var layersList = [lyr_EsriImagery_0,lyr_ProjectBoundaryv18_7,lyr_Accesstracksv384_5,lyr_PotentialQuarryArea_3,lyr_SubstationAreaOptions_1,lyr_ScopingTurbinelayoutv38_6,lyr_SiteAccessPoint_8];
 lyr_ProjectBoundaryv18_7.set('fieldAliases', {'Feature': 'Feature'});
 lyr_ProjectBoundaryv18_7.set('fieldImages', {'Feature': ''});
 lyr_ProjectBoundaryv18_7.set('fieldLabels', {'Feature': 'inline label - visible with data'});
@@ -137,9 +122,6 @@ lyr_Accesstracksv384_5.set('fieldLabels', {'Track type': 'inline label - visible
 lyr_PotentialQuarryArea_3.set('fieldAliases', {'Option': 'Option', 'Note': 'Note'});
 lyr_PotentialQuarryArea_3.set('fieldImages', {'Option': '', 'Note': ''});
 lyr_PotentialQuarryArea_3.set('fieldLabels', {'Option': 'no label', 'Note': 'no label'});
-lyr_CompoundLaydownOptions_2.set('fieldAliases', {'Option': 'Option', 'Note': 'Note'});
-lyr_CompoundLaydownOptions_2.set('fieldImages', {'Option': '', 'Note': ''});
-lyr_CompoundLaydownOptions_2.set('fieldLabels', {'Option': 'no label', 'Note': 'no label'});
 lyr_SubstationAreaOptions_1.set('fieldAliases', {'Option': 'Option', 'Note': 'Note'});
 lyr_SubstationAreaOptions_1.set('fieldImages', {'Option': '', 'Note': ''});
 lyr_SubstationAreaOptions_1.set('fieldLabels', {'Option': 'no label', 'Note': 'no label'});
