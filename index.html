@@ -1,95 +1,133 @@
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
-        <meta name="mobile-web-app-capable" content="yes">
-        <meta name="apple-mobile-web-app-capable" content="yes">
-        <link rel="stylesheet" href="./resources/ol.css">
-        <link rel="stylesheet" href="resources/fontawesome-all.min.css">
-        <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
-        <link rel="stylesheet" href="./resources/qgis2web.css">
-        <style>
-        html, body {
-            background-color: #ffffff;
-        }
-        .ol-control > * {
-            background-color: #f8f8f8!important;
-            color: #444444!important;
-            border-radius: 0px;
-        }
-        .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
-            color: #444444!important;
-        }
-        .search-layer-input-search {
-            background-color: #f8f8f8!important;
-        }
-        .ol-control > *:focus, .ol-control >*:hover {
-            background-color: rgba(248, 248, 248, 0.7)!important;
-        } 
-        .ol-control {
-            background-color: rgba(255,255,255,.4) !important;
-            padding: 2px !important;
-        } 
-        </style>
+var wms_layers = [];
 
-        <style>
-        html, body {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-        }
-        #map {
-            position: absolute;
-            top: 0; bottom: 0; left: 0; right: 0;
-        }
-        #map-title {
-            position: absolute;
-            bottom: 28px;
-            left: 8px;
-            z-index: 10;
-            max-width: 320px;
-            padding: 8px 10px;
-            background: rgba(255,255,255,0.9);
-            font: 13px/1.35 Arial, Helvetica, sans-serif;
-            color: #222;
-            border-radius: 2px;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.3);
-        }
-        .ol-popup { min-width: 280px; max-width: 320px; }
-        #map-title strong { font-size: 14px; display: block; margin-bottom: 2px; }
-        #map-title span { color: #555; font-size: 12px; }
-        @media (max-width: 600px) {
-            #map-title { max-width: 60%; font-size: 12px; }
-        }
-        </style>
-        <meta name="description" content="Indicative infrastructure layout for the Bendenine Wind Farm, Yass Valley NSW.">
-        <title>Bendenine Wind Farm | Indicative Infrastructure Layout</title>
-    </head>
-    <body>
-        <div id="map">
-            <div id="popup" class="ol-popup">
-                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
-                <div id="popup-content"></div>
-            </div>
-            <div id="map-title">
-                <strong>Bendenine Wind Farm</strong>
-                Indicative infrastructure layout<br>
-                <span>Layout is indicative only and subject to change through detailed design and the environmental assessment process. Substation, compound / laydown and quarry areas are options under consideration, and not all will be used. Click a feature for details.</span>
-            </div>
-        </div>
-        <script src="resources/qgis2web_expressions.js"></script>
-        <script src="./resources/functions.js"></script>
-        <script src="./resources/ol.js"></script>
-        <script src="./resources/ol-layerswitcher.js"></script>
-        <script src="resources/photon-geocoder-autocomplete.min.js"></script>
-        <script src="resources/olms.js"></script>
-        <script src="layers/ProjectBoundaryv18_7.js"></script><script src="layers/Accesstracksv384_5.js"></script><script src="layers/PotentialQuarryArea_3.js"></script><script src="layers/CompoundLaydownOptions_2.js"></script><script src="layers/SubstationAreaOptions_1.js"></script><script src="layers/ScopingTurbinelayoutv38_6.js"></script><script src="layers/SiteAccessPoint_8.js"></script>
-        <script src="styles/ProjectBoundaryv18_7_style.js"></script><script src="styles/Accesstracksv384_5_style.js"></script><script src="styles/PotentialQuarryArea_3_style.js"></script><script src="styles/CompoundLaydownOptions_2_style.js"></script><script src="styles/SubstationAreaOptions_1_style.js"></script><script src="styles/ScopingTurbinelayoutv38_6_style.js"></script><script src="styles/SiteAccessPoint_8_style.js"></script>
-        <script src="./layers/layers.js" type="text/javascript"></script> 
-        <script src="./resources/Autolinker.min.js"></script>
-        <script src="./resources/qgis2web.js"></script>
-    </body>
-</html>
+
+        var lyr_EsriImagery_0 = new ol.layer.Tile({
+            'title': 'Satellite imagery',
+            'type':'base',
+            'opacity': 1.000000,
+            
+            
+            source: new ol.source.XYZ({
+            attributions: 'Imagery &copy; <a href="https://www.esri.com/">Esri</a>, Maxar, Earthstar Geographics, and the GIS User Community',
+                url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+                maxZoom: 19
+            })
+        });
+
+var format_Accesstracksv384_5 = new ol.format.GeoJSON();
+var features_Accesstracksv384_5 = format_Accesstracksv384_5.readFeatures(json_Accesstracksv384_5, 
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
+var jsonSource_Accesstracksv384_5 = new ol.source.Vector({
+    attributions: ' ',
+});
+jsonSource_Accesstracksv384_5.addFeatures(features_Accesstracksv384_5);
+var lyr_Accesstracksv384_5 = new ol.layer.Vector({
+                declutter: false,
+                source:jsonSource_Accesstracksv384_5, 
+                style: style_Accesstracksv384_5,
+                popuplayertitle: 'Access tracks',
+                interactive: true,
+                title: '<img src="styles/legend/Accesstracksv384_5.png" /> Access tracks'
+            });
+
+var format_ScopingTurbinelayoutv38_6 = new ol.format.GeoJSON();
+var features_ScopingTurbinelayoutv38_6 = format_ScopingTurbinelayoutv38_6.readFeatures(json_ScopingTurbinelayoutv38_6, 
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
+var jsonSource_ScopingTurbinelayoutv38_6 = new ol.source.Vector({
+    attributions: ' ',
+});
+jsonSource_ScopingTurbinelayoutv38_6.addFeatures(features_ScopingTurbinelayoutv38_6);
+var lyr_ScopingTurbinelayoutv38_6 = new ol.layer.Vector({
+                declutter: false,
+                source:jsonSource_ScopingTurbinelayoutv38_6, 
+                style: style_ScopingTurbinelayoutv38_6,
+                popuplayertitle: 'Wind turbines',
+                interactive: true,
+                title: '<img src="styles/legend/ScopingTurbinelayoutv38_6.png" /> Wind turbines'
+            });
+
+var format_ProjectBoundaryv18_7 = new ol.format.GeoJSON();
+var features_ProjectBoundaryv18_7 = format_ProjectBoundaryv18_7.readFeatures(json_ProjectBoundaryv18_7, 
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
+var jsonSource_ProjectBoundaryv18_7 = new ol.source.Vector({
+    attributions: ' ',
+});
+jsonSource_ProjectBoundaryv18_7.addFeatures(features_ProjectBoundaryv18_7);
+var lyr_ProjectBoundaryv18_7 = new ol.layer.Vector({
+                declutter: false,
+                source:jsonSource_ProjectBoundaryv18_7, 
+                style: style_ProjectBoundaryv18_7,
+                popuplayertitle: 'Project boundary',
+                interactive: true,
+                title: '<img src="styles/legend/ProjectBoundaryv18_7.png" /> Project boundary'
+            });
+
+var format_SiteAccessPoint_8 = new ol.format.GeoJSON();
+var features_SiteAccessPoint_8 = format_SiteAccessPoint_8.readFeatures(json_SiteAccessPoint_8, 
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
+var jsonSource_SiteAccessPoint_8 = new ol.source.Vector({
+    attributions: ' ',
+});
+jsonSource_SiteAccessPoint_8.addFeatures(features_SiteAccessPoint_8);
+var lyr_SiteAccessPoint_8 = new ol.layer.Vector({
+                declutter: false,
+                source:jsonSource_SiteAccessPoint_8, 
+                style: style_SiteAccessPoint_8,
+                popuplayertitle: 'Site access points',
+                interactive: true,
+                title: '<img src="styles/legend/SiteAccessPoint_8.png" /> Site access points'
+            });
+
+var format_SubstationAreaOptions_1 = new ol.format.GeoJSON();
+var features_SubstationAreaOptions_1 = format_SubstationAreaOptions_1.readFeatures(json_SubstationAreaOptions_1, 
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
+var jsonSource_SubstationAreaOptions_1 = new ol.source.Vector({
+    attributions: ' ',
+});
+jsonSource_SubstationAreaOptions_1.addFeatures(features_SubstationAreaOptions_1);
+var lyr_SubstationAreaOptions_1 = new ol.layer.Vector({
+                declutter: false,
+                source:jsonSource_SubstationAreaOptions_1, 
+                style: style_SubstationAreaOptions_1,
+                popuplayertitle: 'Substation area options',
+                interactive: true,
+                title: '<img src="styles/legend/SubstationAreaOptions_1.png" /> Substation area options'
+            });
+
+
+var format_PotentialQuarryArea_3 = new ol.format.GeoJSON();
+var features_PotentialQuarryArea_3 = format_PotentialQuarryArea_3.readFeatures(json_PotentialQuarryArea_3, 
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
+var jsonSource_PotentialQuarryArea_3 = new ol.source.Vector({
+    attributions: ' ',
+});
+jsonSource_PotentialQuarryArea_3.addFeatures(features_PotentialQuarryArea_3);
+var lyr_PotentialQuarryArea_3 = new ol.layer.Vector({
+                declutter: false,
+                source:jsonSource_PotentialQuarryArea_3, 
+                style: style_PotentialQuarryArea_3,
+                popuplayertitle: 'Potential quarry area',
+                interactive: true,
+                title: '<img src="styles/legend/PotentialQuarryArea_3.png" /> Potential quarry area'
+            });
+
+lyr_EsriImagery_0.setVisible(true);lyr_ProjectBoundaryv18_7.setVisible(true);lyr_Accesstracksv384_5.setVisible(true);lyr_PotentialQuarryArea_3.setVisible(true);lyr_SubstationAreaOptions_1.setVisible(true);lyr_ScopingTurbinelayoutv38_6.setVisible(true);lyr_SiteAccessPoint_8.setVisible(true);
+var layersList = [lyr_EsriImagery_0,lyr_ProjectBoundaryv18_7,lyr_Accesstracksv384_5,lyr_PotentialQuarryArea_3,lyr_SubstationAreaOptions_1,lyr_ScopingTurbinelayoutv38_6,lyr_SiteAccessPoint_8];
+lyr_ProjectBoundaryv18_7.set('fieldAliases', {'Feature': 'Feature'});
+lyr_ProjectBoundaryv18_7.set('fieldImages', {'Feature': ''});
+lyr_ProjectBoundaryv18_7.set('fieldLabels', {'Feature': 'inline label - visible with data'});
+lyr_Accesstracksv384_5.set('fieldAliases', {'Track type': 'Track type'});
+lyr_Accesstracksv384_5.set('fieldImages', {'Track type': ''});
+lyr_Accesstracksv384_5.set('fieldLabels', {'Track type': 'inline label - visible with data'});
+lyr_PotentialQuarryArea_3.set('fieldAliases', {'Option': 'Option', 'Note': 'Note'});
+lyr_PotentialQuarryArea_3.set('fieldImages', {'Option': '', 'Note': ''});
+lyr_PotentialQuarryArea_3.set('fieldLabels', {'Option': 'no label', 'Note': 'no label'});
+lyr_SubstationAreaOptions_1.set('fieldAliases', {'Option': 'Option', 'Note': 'Note'});
+lyr_SubstationAreaOptions_1.set('fieldImages', {'Option': '', 'Note': ''});
+lyr_SubstationAreaOptions_1.set('fieldLabels', {'Option': 'no label', 'Note': 'no label'});
+lyr_ScopingTurbinelayoutv38_6.set('fieldAliases', {'Turbine': 'Turbine'});
+lyr_ScopingTurbinelayoutv38_6.set('fieldImages', {'Turbine': ''});
+lyr_ScopingTurbinelayoutv38_6.set('fieldLabels', {'Turbine': 'inline label - visible with data'});
+lyr_SiteAccessPoint_8.set('fieldAliases', {'Description': 'Description'});
+lyr_SiteAccessPoint_8.set('fieldImages', {'Description': ''});
+lyr_SiteAccessPoint_8.set('fieldLabels', {'Description': 'inline label - visible with data'});
